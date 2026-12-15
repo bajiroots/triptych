@@ -31,3 +31,7 @@ npx wrangler pages deploy . --project-name triptych --branch main
 - *Serat Jaya Lengkara Wulang* (1803), British Library
 
 Gerak kamera, ruang, lilin, dan segel dirender untuk situs ini.
+
+## Cache frame
+
+Frame disajikan dengan cache `immutable`. Setiap kali frame dirender ulang, naikkan `VER` di `index.html` (dan `?v=` pada stills) supaya browser memuat versi baru.
