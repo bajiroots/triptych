@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="id" class="static">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TRIPTYCH — studio desain</title>
+<meta name="description" content="TRIPTYCH adalah studio desain kecil yang merancang identitas, buku, produk dan ruang dengan kesabaran seorang pelukis panel.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&display=swap"></noscript>
+<script>
+  // Decide early: live (scroll film) or static (readable document).
+  (function () {
+    var q = location.search, rm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!/[?&]static\b/.test(q) && !rm) document.documentElement.className = 'live';
+  })();
+</script>
+<style>
+:root {
+  --ink: #f3ead8; --ink-dim: rgba(243, 234, 216, .62); --hair: rgba(255, 255, 255, .16);
+  --gold: #d6aa5a; --gold-hi: #f2d491; --bg: #070605;
+  --serif: 'Instrument Serif', 'Iowan Old Style', Georgia, serif;
+  --mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --pad: clamp(20px, 5.4vw, 88px);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--ink); }
+body { font: 400 15px/1.55 var(--mono); -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 400; letter-spacing: -.01em; margin: 0; }
+h1 { font-size: clamp(46px, 7.4vw, 124px); line-height: .94; }
+h2 { font-size: clamp(38px, 5.2vw, 88px); line-height: .98; }
+h3 { font-size: clamp(24px, 2.1vw, 34px); line-height: 1.05; }
+p { margin: 0; }
+em { font-style: italic; }
+.pill { display: inline-block; font: 500 11px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase;
+  padding: 7px 12px 6px; border: 1px solid rgba(214, 170, 90, .55); border-radius: 999px; color: var(--gold-hi); }
+.lede { color: var(--ink-dim); max-width: 36ch; font-size: 14px; }
+.live .panel .lede, .live .panel h1, .live .panel h2 { text-shadow: 0 1px 18px rgba(0,0,0,.55), 0 0 2px rgba(0,0,0,.35); }
+.live .panel .lede { color: rgba(243,234,216,.82); }
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 22px var(--pad); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; }
+.nav .mark { font: 400 26px/1 var(--serif); letter-spacing: 0; text-transform: none; text-decoration: none; }
+.nav ul { display: flex; gap: clamp(14px, 2.4vw, 34px); list-style: none; margin: 0; padding: 0; }
+.nav a { text-decoration: none; opacity: .82; }
+.nav a:hover, .nav a:focus-visible { opacity: 1; color: var(--gold-hi); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+button { font: inherit; color: inherit; }
+
+/* ---------------------------------------------------------- static document (no JS, reduced motion, ?static) */
+.static #gl, .static #lines, .static .rail, .static .intro { display: none; }
+.static .panel { padding: 72px var(--pad); border-top: 1px solid var(--hair); display: grid; gap: 22px; max-width: 1280px; margin: 0 auto; }
+.static .still { width: 100%; height: auto; display: block; border: 1px solid var(--hair); aspect-ratio: 16 / 9; object-fit: cover; background: #120e0a; }
+.static .panel .copy { display: grid; gap: 18px; max-width: 64ch; }
+.static .work-grid .still { aspect-ratio: 3 / 4; }
+.static .work-grid canvas { display: none; }
+.static .wordmark .wm { font-size: clamp(64px, 16vw, 240px); }
+.static .wordmark .wm span + span::before { content: ''; display: inline-block; width: 1px; height: .7em; background: var(--gold); margin: 0 .08em; vertical-align: -.02em; }
+
+/* ---------------------------------------------------------- shared section content */
+.work-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 2.2vw, 36px); }
+.work-grid figure { margin: 0; display: grid; gap: 10px; min-width: 0; }
+.work-grid figcaption { display: grid; gap: 4px; }
+.work-grid figcaption small { color: var(--ink-dim); font-size: 11px; }
+.terms-cols { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; }
+.terms-cols > div { padding: 18px clamp(12px, 1.8vw, 28px) 0; display: grid; gap: 10px; align-content: start; }
+.terms-cols > div:first-child { padding-left: 0; }
+.terms-cols b { font: 400 clamp(22px, 2vw, 30px)/1 var(--serif); }
+.terms-cols p { color: var(--ink-dim); font-size: 13px; }
+.faq details { border-top: 1px solid var(--hair); padding: 14px 0; }
+.faq details:last-child { border-bottom: 1px solid var(--hair); }
+.faq summary { cursor: pointer; list-style: none; font: 400 clamp(20px, 1.9vw, 28px)/1.15 var(--serif); display: flex; justify-content: space-between; gap: 18px; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: '+'; font: 400 16px var(--mono); color: var(--gold); transition: transform .3s; }
+.faq details[open] summary::after { transform: rotate(45deg); }
+.faq .ans { color: var(--ink-dim); padding-top: 10px; max-width: 58ch; font-size: 13.5px; }
+form.contact { display: grid; gap: 14px; max-width: 460px; }
+form.contact label { display: grid; gap: 6px; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-dim); }
+form.contact input, form.contact textarea { font: 400 20px/1.3 var(--serif); color: var(--ink); background: transparent; border: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, .28); padding: 6px 0; outline: none; border-radius: 0; }
+form.contact textarea { resize: none; height: 70px; }
+form.contact input:focus, form.contact textarea:focus { border-bottom-color: var(--gold); }
+form.contact button { justify-self: start; cursor: pointer; background: transparent; border: 1px solid var(--gold); border-radius: 999px; padding: 10px 20px 9px;
+  font: 500 12px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--gold-hi); }
+form.contact button:hover { background: rgba(214, 170, 90, .14); }
+.sent { color: var(--gold-hi); min-height: 1.4em; font-size: 13px; }
+.wordmark .wm { font-family: var(--serif); line-height: .8; letter-spacing: -.02em; }
+.credits { font-size: 11px; color: var(--ink-dim); line-height: 1.6; max-width: 90ch; }
+
+/* ---------------------------------------------------------- live film */
+.live body { overscroll-behavior-y: none; }
+.live .scroll { height: 2100vh; position: relative; }
+.live .stage { position: sticky; top: 0; height: 100vh; height: 100lvh; overflow: hidden; }
+.live #gl, .live #gl2d, .live #lines { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.live .still { display: none; }
+.live .nav { position: absolute; top: 0; left: 0; right: 0; z-index: 6; height: 72px; }
+.live .nav > * { opacity: 0; transform: translateY(-6px); transition: opacity .7s, transform .7s; }
+.live .nav.in > * { opacity: 1; transform: none; }
+.live .nav.in ul li { transition-delay: calc(var(--i) * 70ms + 200ms); }
+.live .nav ul li { opacity: inherit; }
+.live .panel { position: absolute; inset: 0; z-index: 4; padding: 120px var(--pad) 64px calc(var(--pad) + 40px);
+  display: flex; flex-direction: column; justify-content: center; gap: 20px; visibility: hidden; opacity: 0; transition: opacity .5s, visibility 0s .5s; pointer-events: none; }
+.live .panel.on { visibility: visible; opacity: 1; transition: opacity .5s; pointer-events: auto; }
+.live .panel .copy { display: grid; gap: 18px; max-width: min(520px, 40vw); }
+.live .panel.story .copy { margin-top: auto; margin-bottom: 4vh; }
+.live .panel.wide .copy { max-width: none; }
+.live #work .work-grid { width: min(980px, 74vw); }
+.live #work .work-grid canvas { width: 100%; aspect-ratio: 3 / 4; display: block; background: #0d0a07; }
+.live #terms .terms-cols { width: min(1100px, 80vw); }
+.live #faq .faq { width: min(720px, 60vw); }
+.live #word { justify-content: center; padding: 0; }
+.live #word .wm { position: absolute; top: 50%; font-size: clamp(72px, 15vw, 300px); transform: translateY(-58%); white-space: nowrap; }
+.live #word .wm span { position: absolute; top: 0; }
+.live #word .wm .l { right: 0; }
+.live #word .credits { text-shadow: 0 1px 10px #000, 0 0 3px #000; position: absolute; left: calc(var(--pad) + 40px); right: var(--pad); bottom: 28px; }
+.mask { display: block; overflow: hidden; padding: .04em 0 .1em; margin: -.04em 0 -.1em; }
+.mask.word { display: inline-block; vertical-align: top; }
+.live .rise { display: inline-block; transform: translateY(110%); will-change: transform; }
+.rail { position: absolute; z-index: 5; left: calc(var(--pad) - 6px); top: 50%; transform: translateY(-50%) rotate(180deg); writing-mode: vertical-rl;
+  font: 500 11px/1 var(--mono); letter-spacing: .2em; text-transform: uppercase; color: var(--gold-hi); }
+.rail .eb { position: relative; display: inline-block; padding: 6px 0; overflow: hidden; }
+.rail .bar { position: absolute; inset: 0; background: var(--gold); transform: scaleY(0); transform-origin: top; transition: transform .26s cubic-bezier(.7, 0, .3, 1); }
+.rail .bar.cover { transform: scaleY(1); }
+.rail .bar.retract { transform-origin: bottom; }
+.intro { position: absolute; inset: 0; z-index: 7; pointer-events: none; transition: opacity .9s; }
+.intro .count { position: absolute; left: 50%; bottom: 13vh; transform: translateX(-50%); font: 500 11px/1 var(--mono); letter-spacing: .24em; color: var(--gold-hi); }
+.intro.done { opacity: 0; }
+.ans.tearing { filter: url(#tear); }
+@media (max-width: 760px) {
+  .live .panel { padding: 96px 22px 40px 46px; }
+  .live .panel .copy { max-width: 82vw; }
+  .live #work .work-grid, .live #terms .terms-cols, .live #faq .faq { width: 100%; }
+  .work-grid { gap: 10px; }
+  .work-grid figcaption small { display: none; }
+  .terms-cols { grid-template-columns: 1fr 1fr; row-gap: 18px; }
+  .terms-cols > div:nth-child(3) { padding-left: 0; }
+  .nav ul { display: none; }
+  .rail { left: 10px; }
+  .live #word .credits { left: 22px; }
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs id="fx">
+    <filter id="tear" x="-10%" y="-20%" width="120%" height="140%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.002 0.16" numOctaves="1" seed="4" result="n"/>
+      <feDisplacementMap id="tearMap" in="SourceGraphic" in2="n" scale="0" xChannelSelector="R" yChannelSelector="B"/>
+    </filter>
+  </defs>
+</svg>
+
+<main class="scroll" id="scroll">
+  <div class="stage" id="stage">
+    <canvas id="gl" aria-hidden="true"></canvas>
+    <canvas id="lines" aria-hidden="true"></canvas>
+    <div class="intro" id="intro"><div class="count" id="count">00 / 24</div></div>
+    <div class="rail" aria-hidden="true"><span class="eb"><span id="ebText">00 Celah</span><i class="bar" id="ebBar"></i></span></div>
+
+    <nav class="nav" id="nav" aria-label="Utama">
+      <a class="mark" href="#hero">Triptych.</a>
+      <ul>
+        <li style="--i:0"><a href="#seam" data-go="seam">Kisah</a></li>
+        <li style="--i:1"><a href="#work" data-go="work">Bengkel</a></li>
+        <li style="--i:2"><a href="#terms" data-go="terms">Ketentuan</a></li>
+        <li style="--i:3"><a href="#faq" data-go="faq">Tanya</a></li>
+        <li style="--i:4"><a href="#contact" data-go="contact">Kontak</a></li>
+      </ul>
+    </nav>
+
+    <section class="panel story" id="hero" data-range="0,0.058" data-eb="00 Celah">
+      <img class="still" src="frames/stills/hero.webp" alt="Celah emas di antara dua daun panel bergambar Merapi meletus di malam hari, dilihat sangat dekat" loading="lazy">
+      <div class="copy">
+        <span><span class="pill">Studio desain · Sejak MMXXVI</span></span>
+        <h1 class="words">Tiga panel, satu celah, semuanya terbuka.</h1>
+        <p class="lede">TRIPTYCH merancang identitas, buku, produk dan ruang dengan kesabaran seorang pelukis panel. Gulir untuk membuka altar.</p>
+      </div>
+    </section>
+
+    <section class="panel story" id="seam" data-range="0.07,0.17" data-eb="01 Celah">
+      <img class="still" src="frames/stills/seam.webp" alt="Altar tertutup bergambar Merapi meletus berdiri di ruang yang diterangi lilin" loading="lazy">
+      <div class="copy">
+        <span><span class="pill">01 — Brief</span></span>
+        <h2 class="lines"><span>Setiap proyek bermula</span> <span>dari sebuah celah.</span></h2>
+        <p class="lede">Garis tipis tempat apa yang kamu punya bertemu dengan apa yang kamu butuhkan. Kami menemukannya sebelum menggambar apa pun.</p>
+      </div>
+    </section>
+
+    <section class="panel story" id="open" data-range="0.19,0.29" data-eb="02 Terbuka">
+      <img class="still" src="frames/stills/open.webp" alt="Altar terbuka penuh: sawah terasering, lanskap Merbabu dan Merapi, serta hutan dan rumah" loading="lazy">
+      <div class="copy">
+        <span><span class="pill">02 — Riset</span></span>
+        <h2 class="lines"><span>Lalu kami membukanya</span> <span>selebar-lebarnya.</span></h2>
+        <p class="lede">Wawancara, arsip, pesaing, rak tempat karya itu nanti dipajang. Kedua daun dibuka, tak ada yang disembunyikan.</p>
+      </div>
+    </section>
+
+    <section class="panel story" id="garden" data-range="0.31,0.41" data-eb="03 Lembah">
+      <img class="still" src="frames/stills/garden.webp" alt="Lembah hijau dengan Gunung Merapi mengepulkan asap di kejauhan" loading="lazy">
+      <div class="copy">
+        <span><span class="pill">03 — Desain</span></span>
+        <h2 class="lines"><span>Kami masuk</span> <span>dan melihat dari dekat.</span></h2>
+        <p class="lede">Setiap detail dilukis dalam ukuran sebenarnya. Huruf, grid, warna dan gerak digarap bersama, tidak ditempel belakangan.</p>
+      </div>
+    </section>
+
+    <section class="panel story" id="light" data-range="0.43,0.52" data-eb="04 Cahaya">
+      <img class="still" src="frames/stills/light.webp" alt="Langit senja di atas Merapi larut menjadi lembaran daun emas" loading="lazy">
+      <div class="copy">
+        <span><span class="pill">04 — Kriya</span></span>
+        <h2 class="lines"><span>Sampai karyanya</span> <span>nyaris hanya cahaya.</span></h2>
+        <p class="lede">Kami terus menghaluskan sampai yang tersisa terasa tak terelakkan, lalu kami menyepuhnya dengan emas.</p>
+      </div>
+    </section>
+
+    <section class="panel story" id="seal" data-range="0.575,0.685" data-eb="05 Cap">
+      <img class="still" src="frames/stills/seal.webp" alt="Segel lilin merah bercap TRIPTYCH, tiga panel melengkung dan sebuah bintang, di atas naskah Jawa" loading="lazy">
+      <div class="copy">
+        <span><span class="pill">05 — Serah terima</span></span>
+        <h2 class="lines"><span>Dan kami membubuhkan cap.</span></h2>
+        <p class="lede">Berkas, pedoman dan sumber, disegel lalu diserahkan. Milikmu untuk disimpan, kebanggaan kami untuk dikenang.</p>
+      </div>
+    </section>
+
+    <section class="panel wide" id="work" data-range="0.725,0.80" data-eb="06 Bengkel">
+      <div class="copy">
+        <span><span class="pill">06 — Bengkel</span></span>
+        <h2 class="lines"><span>Api, kayu, tanah.</span></h2>
+      </div>
+      <div class="work-grid">
+        <figure><canvas data-seq="P1" aria-hidden="true"></canvas><img class="still" src="frames/stills/p1.webp" alt="Gunung Merapi meletus di siang hari, asap hitam membubung" loading="lazy">
+          <figcaption><h3>Api</h3><small>Sistem identitas · dari Raden Saleh, 1865</small></figcaption></figure>
+        <figure><canvas data-seq="P2" aria-hidden="true"></canvas><img class="still" src="frames/stills/p2.webp" alt="Hutan Jawa yang lebat dengan pohon-pohon tinggi" loading="lazy">
+          <figcaption><h3>Kayu</h3><small>Produk digital · dari Raden Saleh</small></figcaption></figure>
+        <figure><canvas data-seq="P3" aria-hidden="true"></canvas><img class="still" src="frames/stills/p3.webp" alt="Sawah terasering dengan pegunungan di kejauhan" loading="lazy">
+          <figcaption><h3>Tanah</h3><small>Ruang &amp; penunjuk arah · dari Mas Pirngadie, 1931</small></figcaption></figure>
+      </div>
+    </section>
+
+    <section class="panel wide" id="terms" data-range="0.80,0.85" data-eb="07 Ketentuan">
+      <img class="still" src="frames/stills/terms.webp" alt="" loading="lazy">
+      <div class="copy">
+        <span><span class="pill">07 — Ketentuan</span></span>
+        <h2 class="lines"><span>Ketentuan sederhana, bertepi emas.</span></h2>
+      </div>
+      <div class="terms-cols">
+        <div><b>Pesanan</b><p>Satu proyek dalam satu waktu untuk tiap tim. Dimulai dengan kajian berbayar dua minggu: sang celah.</p></div>
+        <div><b>Biaya</b><p>Harga tetap per panel, disepakati sebelum kerja dimulai. Tak ada argo per jam yang berjalan diam-diam.</p></div>
+        <div><b>Waktu</b><p>Sebagian besar identitas butuh sepuluh sampai empat belas minggu. Situs dan produk, dua belas sampai dua puluh.</p></div>
+        <div><b>Hak</b><p>Semuanya menjadi milikmu saat pelunasan, termasuk berkas sumber.</p></div>
+      </div>
+    </section>
+
+    <section class="panel wide" id="faq" data-range="0.85,0.90" data-eb="08 Tanya">
+      <img class="still" src="frames/stills/faq.webp" alt="" loading="lazy">
+      <div class="copy">
+        <span><span class="pill">08 — Tanya</span></span>
+        <h2 class="lines"><span>Yang sering ditanyakan.</span></h2>
+      </div>
+      <div class="faq">
+        <details><summary>Kenapa “Triptych”?</summary><div class="ans">Karena karya yang baik biasanya punya tiga bagian: dirimu dulu, dirimu kini, dan dirimu kelak. Kami melukis ketiganya lalu menyambungkannya dengan engsel.</div></details>
+        <details><summary>Apakah kalian bekerja dengan tim kecil?</summary><div class="ans">Sebagian besar, ya. Klien favorit kami adalah tim berisi lima sampai lima puluh orang yang masih membalas surel sendiri.</div></details>
+        <details><summary>Bisa mulai minggu depan?</summary><div class="ans">Biasanya tidak. Jadwal kami terisi sekitar dua bulan ke depan, dan itulah cara kami menjaga ketelitian.</div></details>
+        <details><summary>Apakah kalian juga membangun yang kalian rancang?</summary><div class="ans">Ya. Situs dan prototipe dibangun sendiri, oleh orang yang sama yang menggambarnya.</div></details>
+      </div>
+    </section>
+
+    <section class="panel" id="contact" data-range="0.90,0.95" data-eb="09 Kontak">
+      <img class="still" src="frames/stills/contact.webp" alt="" loading="lazy">
+      <div class="copy">
+        <span><span class="pill">09 — Kontak</span></span>
+        <h2 class="lines"><span>Tulis surat ke studio.</span></h2>
+      </div>
+      <form class="contact" id="form" novalidate>
+        <label>Nama<input name="name" autocomplete="name" required></label>
+        <label>Surel<input name="email" type="email" autocomplete="email" required></label>
+        <label>Proyek<input name="project" placeholder="Identitas, buku, bangunan…"></label>
+        <label>Pesan<textarea name="message"></textarea></label>
+        <button type="submit">Segel &amp; kirim</button>
+        <p class="sent" id="sent" role="status"></p>
+      </form>
+    </section>
+
+    <section class="panel wordmark" id="word" data-range="0.955,1.01" data-eb="10 Triptych">
+      <img class="still" src="frames/stills/word.webp" alt="Altar tertutup di ruang berlilin, celah emasnya berpendar" loading="lazy">
+      <p class="wm" aria-label="Triptych."><span class="l">Trip</span><span class="r">tych.</span></p>
+      <p class="credits">TRIPTYCH adalah studio fiktif. Semua karya berstatus domain publik: Raden Saleh, <em>Merapi, Letusan Malam</em> (1865), <em>Letusan Merapi di Siang Hari</em> (1865), <em>Lanskap Jawa dengan Merbabu dan Merapi</em> (1862), <em>Hutan dan Rumah Pribumi</em> dan <em>Hutan Jawa</em> (Smithsonian American Art Museum); Mas Pirngadie, <em>Lanskap dengan Sawah Terasering</em> (1931); <em>Serat Jaya Lengkara Wulang</em> (1803, British Library). Semua melalui Wikimedia Commons. Gerak kamera, ruang, lilin, dan segel dirender untuk situs ini.</p>
+    </section>
+  </div>
+</main>
+
+<script>
+(function () {
+'use strict';
+var live = document.documentElement.className === 'live';
+var form = document.getElementById('form');
+form.addEventListener('submit', function (e) {
+  e.preventDefault();
+  var ok = form.name.value.trim() && /.+@.+\..+/.test(form.email.value);
+  document.getElementById('sent').textContent = ok ? 'Tersegel. Kami akan membalas dalam tiga hari.' : 'Mohon isi nama dan alamat surel.';
+});
+if (!live) return;
+
+/* ================================================================== config */
+var SEQ = {
+  S1: { n: 121, w: [1600, 1024], ar: 16 / 9 }, S2: { n: 121, w: [1600, 1024], ar: 16 / 9 },
+  S3: { n: 121, w: [1600, 1024], ar: 16 / 9 }, S4: { n: 121, w: [1600, 1024], ar: 16 / 9 },
+  S5: { n: 121, w: [1600, 1024], ar: 16 / 9 },
+  P1: { n: 121, w: [720, 540], ar: 3 / 4 }, P2: { n: 121, w: [720, 540], ar: 3 / 4 }, P3: { n: 121, w: [720, 540], ar: 3 / 4 }
+};
+// Timeline of scroll ranges (progress 0..1)
+var T = {
+  hero: [0, 0.06], S1: [0.06, 0.18], S2: [0.18, 0.30], S3: [0.30, 0.42], S4: [0.42, 0.53],
+  ring: [0.53, 0.565], S5: [0.565, 0.63], hold: [0.63, 0.69], tone: [0.69, 0.725],
+  work: [0.725, 0.80], terms: [0.80, 0.85], faq: [0.85, 0.90], contact: [0.90, 0.95], word: [0.95, 1]
+};
+// Which scroll ranges each sequence is registered against (for loading / releasing)
+var REG = { S1: [[0, 0.18], [0.69, 1]], S2: [[0.18, 0.30]], S3: [[0.30, 0.42]], S4: [[0.42, 0.565]],
+  S5: [[0.53, 0.725]], P1: [[0.725, 0.80]], P2: [[0.725, 0.80]], P3: [[0.725, 0.80]] };
+var small = Math.min(screen.width, screen.height) < 700 || (navigator.connection && navigator.connection.saveData);
+var DPR = Math.min(window.devicePixelRatio || 1, small ? 1.5 : 1.75);
+
+var clamp = function (v, a, b) { return v < a ? a : v > b ? b : v; };
+var lin = function (r, p) { return clamp((p - r[0]) / (r[1] - r[0]), 0, 1); };
+var smooth = function (t) { return t * t * (3 - 2 * t); };
+var ease5 = function (t) { return t * t * t * (t * (6 * t - 15) + 10); };
+var mix = function (a, b, t) { return a + (b - a) * t; };
+
+/* ================================================================== frame loader */
+var inflight = 0, MAX_INFLIGHT = 6;
+var order = (function () {            // coarse to fine: every 32nd, 16th, ... every frame
+  var seen = {}, out = [];
+  for (var s = 32; s >= 1; s >>= 1) for (var i = 0; i < 121; i += s) if (!seen[i]) { seen[i] = 1; out.push(i); }
+  if (!seen[120]) out.splice(4, 0, 120);
+  return out;
+})();
+var ANCHOR = {}; order.slice(0, 5).forEach(function (i) { ANCHOR[i] = 1; }); // kept forever: never black
+Object.keys(SEQ).forEach(function (k) {
+  var s = SEQ[k];
+  s.name = k; s.width = small ? s.w[1] : s.w[0];
+  s.img = new Array(s.n); s.state = new Uint8Array(s.n); // 0 idle, 1 loading, 2 ready, 3 failed
+  s.fails = new Uint8Array(s.n); s.retryAt = new Float64Array(s.n);
+  s.want = 0; s.active = false;
+});
+function url(s, i) { return 'frames/' + s.name + '/' + s.width + '/f' + ('00' + i).slice(-3) + '.webp'; }
+function decode(u) {
+  if (window.createImageBitmap && window.fetch) {
+    return fetch(u).then(function (r) { if (!r.ok) throw new Error(r.status); return r.blob(); }).then(function (b) { return createImageBitmap(b); });
+  }
+  return new Promise(function (res, rej) { var im = new Image(); im.onload = function () { res(im); }; im.onerror = rej; im.src = u; });
+}
+function load(s, i) {
+  s.state[i] = 1; inflight++;
+  decode(url(s, i)).then(function (img) {
+    inflight--;
+    if (!s.active && !ANCHOR[i]) { if (img.close) img.close(); s.state[i] = 0; return; }
+    s.img[i] = img; s.state[i] = 2; onFrameReady(s, i); pump(progress);
+  }, function () {
+    inflight--; s.state[i] = 3; s.fails[i] = Math.min(s.fails[i] + 1, 6);
+    s.retryAt[i] = performance.now() + 400 * Math.pow(2, s.fails[i]) + Math.random() * 300; // backoff, never straight away
+  });
+}
+function canTry(s, i, now) { var st = s.state[i]; return st === 0 || (st === 3 && now >= s.retryAt[i]); }
+function pump(p) {
+  var now = performance.now();
+  var list = Object.keys(SEQ).map(function (k) {
+    var s = SEQ[k], d = 9;
+    REG[k].forEach(function (r) { d = Math.min(d, p < r[0] ? r[0] - p : p > r[1] ? p - r[1] : 0); });
+    s.dist = d; return s;
+  });
+  list.forEach(function (s) {
+    var was = s.active; s.active = s.dist <= 0.25;
+    if (was && !s.active) for (var i = 0; i < s.n; i++) if (s.state[i] === 2 && !ANCHOR[i]) { if (s.img[i].close) s.img[i].close(); s.img[i] = null; s.state[i] = 0; }
+  });
+  list.sort(function (a, b) { return a.dist - b.dist; });
+  // 1) anchors for anything within reach, so nothing is ever black when we arrive
+  list.forEach(function (s) {
+    if (s.dist < 0.5) for (var a = 0; a < 5 && inflight < MAX_INFLIGHT; a++) if (canTry(s, order[a], now)) load(s, order[a]);
+  });
+  var act = list.filter(function (s) { return s.active; });
+  // 2) priority window: 24 frames around the wanted frame of every on-screen sequence, nearest first, round-robin
+  var cur = act.filter(function (s) { return s.dist === 0; });
+  for (var o = 0; o <= 12 && inflight < MAX_INFLIGHT; o++) cur.forEach(function (s) {
+    [s.want + o, s.want - o].forEach(function (f) { if (f >= 0 && f < s.n && inflight < MAX_INFLIGHT && canTry(s, f, now)) load(s, f); });
+  });
+  // 3) coarse to fine across active sequences, nearest range first, round-robin among equals
+  var pos = {};
+  for (var guard = 0; guard < 400 && inflight < MAX_INFLIGHT; guard++) {
+    var progressed = false;
+    for (var q = 0; q < act.length && inflight < MAX_INFLIGHT; q++) {
+      var s = act[q];
+      if (q && act[q].dist > act[0].dist + 0.001 && progressed) break; // nearer group first
+      var j = pos[s.name] || 0;
+      while (j < order.length && !canTry(s, order[j], now)) j++;
+      pos[s.name] = j + 1;
+      if (j < order.length) { load(s, order[j]); progressed = true; }
+    }
+    if (!progressed) break;
+  }
+}
+function nearest(s, i) { // nearest decoded frame, never black
+  i = clamp(Math.round(i), 0, s.n - 1);
+  for (var o = 0; o < s.n; o++) {
+    if (i + o < s.n && s.state[i + o] === 2) return i + o;
+    if (i - o >= 0 && s.state[i - o] === 2) return i - o;
+  }
+  return -1;
+}
+var ready24 = 0, introDone = false;
+function onFrameReady(s) {
+  if (s.name === 'S1' && !introDone) {
+    ready24++;
+    document.getElementById('count').textContent = ('0' + Math.min(ready24, 24)).slice(-2) + ' / 24';
+    if (ready24 >= 24 && s.state[0] === 2) startReveal();
+  }
+  dirty = true;
+}
+
+/* ================================================================== cover-fit (shared by shader + hairlines) */
+var W = 1, H = 1;
+function cover(ar, fx, zoom) { // -> {x, y, w, h} in CSS px; image placed around focal x
+  zoom = zoom || 1;
+  var dw = Math.max(W, H * ar) * zoom, dh = dw / ar;
+  var x = clamp(W / 2 - fx * dw, W - dw, 0), y = (H - dh) / 2;
+  if (zoom !== 1) x = W / 2 - fx * dw;
+  return { x: x, y: y, w: dw, h: dh };
+}
+var seamData = null;
+function seamAt(t, side) {
+  if (!seamData) return 0.55;
+  var arr = side ? seamData.S2[side] : seamData.S1, f = clamp(t, 0, 1) * (arr.length - 1);
+  var i = Math.floor(f), j = Math.min(i + 1, arr.length - 1);
+  return arr[i] + (arr[j] - arr[i]) * (f - i);
+}
+var FOCAL = {
+  S1: function (t) { return seamAt(t); }, S2: function () { return seamAt(1); }, S4: function () { return 0.5; },
+  S5: function () { return 0.5; },
+  S3: function (t) { var x0 = (880 - 320.58 + 34.25 + 0.22 * (641.16 - 68.5)) / 1600; return mix(0.55, mix(x0, 0.5, ease5(t)), smooth(Math.min(1, t * 1.6))); }
+};
+
+/* ================================================================== timeline -> picture state */
+function shot(p) {
+  // returns { a: [seq, frame, zoom, focal], b: [...]|null, mix, mode, dim }
+  var st = { b: null, mix: 0, mode: 0, dim: 1, scrim: 1 };
+  function seqAt(k, t) { return [k, t * 120, 1, FOCAL[k](t)]; }
+  if (p < T.S1[0]) st.a = seqAt('S1', 0);
+  else if (p < T.S2[0]) st.a = seqAt('S1', lin(T.S1, p));
+  else if (p < T.S3[0]) st.a = seqAt('S2', lin(T.S2, p));
+  else if (p < T.S4[0]) st.a = seqAt('S3', lin(T.S3, p));
+  else if (p < T.ring[0]) st.a = seqAt('S4', lin(T.S4, p));
+  else if (p < T.S5[0]) { st.a = seqAt('S4', 1); st.b = seqAt('S5', 0); st.mix = smooth(lin(T.ring, p)); st.mode = 2; }
+  else if (p < T.hold[0]) st.a = seqAt('S5', lin(T.S5, p));
+  else if (p < T.tone[0]) { st.a = seqAt('S5', 1); st.a[2] = 1 + 0.08 * smooth(lin(T.hold, p)); }
+  else {
+    var t = lin(T.tone, p), back = seqAt('S1', 1), wd = lin([T.word[0], T.word[0] + 0.03], p);
+    st.dim = mix(0.3, 1, smooth(wd));
+    if (t < 1) { st.a = seqAt('S5', 1); st.a[2] = 1.08; st.b = back; st.mix = t; st.mode = 1; st.dim = mix(1, 0.3, smooth(t)); }
+    else st.a = back;
+    st.scrim = 1 - wd;
+  }
+  return st;
+}
+
+/* ================================================================== WebGL renderer */
+var glc = document.getElementById('gl'), lc = document.getElementById('lines'), lx = lc.getContext('2d');
+var gl = null, prog = null, U = {}, tex = [null, null], held = [{}, {}], use2d = false, c2d = null;
+var VS = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+var FS = [
+  'precision mediump float;',
+  'uniform sampler2D uA,uB;uniform vec4 uCA,uCB;uniform vec2 uRes,uMouse;',
+  'uniform float uMix,uMode,uTime,uDim,uReveal,uSeamX,uScrim,uGlow,uDpr,uHasB;',
+  'float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}',
+  'vec3 S(sampler2D t,vec4 c,vec2 px){vec2 uv=(px-c.xy)/c.zw;return texture2D(t,clamp(uv,0.001,0.999)).rgb;}',
+  'void main(){',
+  ' vec2 px=vec2(gl_FragCoord.x,uRes.y-gl_FragCoord.y);vec2 q=px/uRes;',
+  ' vec3 a=S(uA,uCA,px);vec3 col=a;',
+  ' if(uHasB>.5){vec3 b=S(uB,uCB,px);float m=uMix;',
+  '  if(uMode<.5){col=mix(a,b,m);}',
+  '  else if(uMode<1.5){', // halftone dot dissolve, 45deg screen
+  '   float cs=13.*uDpr;vec2 r=mat2(.7071,-.7071,.7071,.7071)*px/cs;vec2 c=fract(r)-.5;',
+  '   float lb=dot(b,vec3(.3,.59,.11));float rad=m*(.78+.3*lb)-.08;',
+  '   float d=length(c);float k=1.-smoothstep(rad-.06,rad+.06,d);k=max(k,smoothstep(.85,1.,m));col=mix(a,b,k);}',
+  '  else{', // ring wipe with gold rim
+  '   vec2 cc=vec2(.55,.45)*uRes;float d=length(px-cc)/length(uRes);float e=m*.78;',
+  '   float k=1.-smoothstep(e-.004,e+.004,d);col=mix(a,b,k);',
+  '   float rim=exp(-pow((d-e)/.006,2.))*(1.-smoothstep(.9,1.,m));col+=vec3(1.,.78,.36)*rim*1.3;}',
+  ' }',
+  ' float l=dot(col,vec3(.299,.587,.114));',
+  ' col=mix(col,vec3(1.,.94,.82)*max(l,.001)/.92,smoothstep(.55,1.,l)*.45);', // highlights to cream
+  ' col*=uDim;',
+  ' float sc=uRes.x>uRes.y*1.05?smoothstep(.0,.56,q.x):smoothstep(.98,.42,q.y);col*=mix(1.-.62*uScrim,1.,sc);', // calm left third for type
+  ' vec2 v=(q-.5)*vec2(1.,.85);col*=1.-.55*pow(clamp(length(v)*1.35,0.,1.),2.2);', // vignette
+  ' float fl=.85+.15*sin(uTime*7.1)*sin(uTime*2.3+1.);float dm=length((px-uMouse)/uRes.y);',
+  ' col+=vec3(1.,.6,.28)*exp(-dm*dm*7.)*.11*fl*uGlow;', // candle glow on cursor
+  ' col+=(h(px+fract(uTime*.37)*vec2(97.,51.))-.5)*.055;', // grain
+  ' col+=(h(px*1.37+3.)-.5)/255.;', // dither
+  ' if(uReveal<1.){float dx=abs(px.x-uSeamX);float o=uReveal*uRes.x*.62;',
+  '  col*=smoothstep(o+1.5*uDpr,o-1.5*uDpr,dx);col+=vec3(1.,.8,.4)*exp(-pow((dx-o)/(1.4*uDpr),2.))*(1.-uReveal)*1.4*step(.001,uReveal);}',
+  ' gl_FragColor=vec4(col,1.);}'
+].join('\n');
+function initGL() {
+  try { gl = glc.getContext('webgl', { antialias: false, alpha: false, premultipliedAlpha: false, preserveDrawingBuffer: false }); } catch (e) { gl = null; }
+  if (!gl) return false;
+  function sh(t, s) { var o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(o)); return o; }
+  prog = gl.createProgram();
+  gl.attachShader(prog, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS));
+  gl.linkProgram(prog); gl.useProgram(prog);
+  var b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); // one full-screen triangle
+  var loc = gl.getAttribLocation(prog, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+  ['uA', 'uB', 'uCA', 'uCB', 'uRes', 'uMouse', 'uMix', 'uMode', 'uTime', 'uDim', 'uReveal', 'uSeamX', 'uScrim', 'uGlow', 'uDpr', 'uHasB']
+    .forEach(function (n) { U[n] = gl.getUniformLocation(prog, n); });
+  for (var i = 0; i < 2; i++) {
+    tex[i] = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, tex[i]);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, 1, 1, 0, gl.RGB, gl.UNSIGNED_BYTE, new Uint8Array([7, 6, 5]));
+  }
+  gl.uniform1i(U.uA, 0); gl.uniform1i(U.uB, 1);
+  held = [{}, {}];
+  return true;
+}
+glc.addEventListener('webglcontextlost', function (e) { e.preventDefault(); fallback2d(); }, false);
+function fallback2d() {
+  use2d = true; gl = null;
+  var c = document.createElement('canvas'); c.id = 'gl2d'; c.setAttribute('aria-hidden', 'true');
+  glc.parentNode.replaceChild(c, glc); glc = c; c2d = c.getContext('2d'); resize();
+}
+
+var mouse = { x: 0, y: 0, tx: 0, ty: 0, glow: 0 };
+window.addEventListener('pointermove', function (e) { mouse.tx = e.clientX; mouse.ty = e.clientY; if (e.pointerType === 'mouse') mouse.glow = 1; }, { passive: true });
+
+// picks a frame image for a layer spec, keeping the previous one if nothing is decoded (never black)
+function frameFor(spec) {
+  var s = SEQ[spec[0]]; s.want = clamp(Math.round(spec[1]), 0, 120);
+  var i = nearest(s, spec[1]);
+  return i < 0 ? null : { s: s, i: i, img: s.img[i] };
+}
+var lastA = null, lastB = null;
+function bindLayer(unit, f) {
+  if (held[unit].s === f.s && held[unit].i === f.i) return;
+  gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, tex[unit]);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, f.img);
+  held[unit] = { s: f.s, i: f.i };
+}
+function coverUniform(spec, f) {
+  var c = cover(f.s.ar, spec[3], spec[2]);
+  return [c.x * DPR, c.y * DPR, c.w * DPR, c.h * DPR];
+}
+var reveal = 0, revealStart = 0, t0 = performance.now();
+function render(st, now) {
+  var fa = frameFor(st.a) || lastA; if (fa) lastA = fa;
+  var fb = st.b ? (frameFor(st.b) || (lastB && lastB.s === SEQ[st.b[0]] ? lastB : null)) : null; if (fb) lastB = fb;
+  var seamX = seamScreenX(0) * DPR;
+  if (use2d) return render2d(st, fa, fb);
+  gl.viewport(0, 0, glc.width, glc.height);
+  if (fa) { bindLayer(0, fa); gl.uniform4fv(U.uCA, coverUniform(st.a, fa)); }
+  else gl.uniform4fv(U.uCA, [0, 0, glc.width, glc.height]);
+  if (fb) { bindLayer(1, fb); gl.uniform4fv(U.uCB, coverUniform(st.b, fb)); }
+  gl.uniform1f(U.uHasB, fb ? 1 : 0);
+  gl.uniform2f(U.uRes, glc.width, glc.height);
+  gl.uniform2f(U.uMouse, mouse.x * DPR, mouse.y * DPR);
+  gl.uniform1f(U.uMix, st.mix); gl.uniform1f(U.uMode, st.mode); gl.uniform1f(U.uTime, (now - t0) / 1000);
+  gl.uniform1f(U.uDim, st.dim); gl.uniform1f(U.uReveal, fa ? reveal : 0); gl.uniform1f(U.uSeamX, seamX);
+  gl.uniform1f(U.uScrim, st.scrim); gl.uniform1f(U.uGlow, mouse.glow); gl.uniform1f(U.uDpr, DPR);
+  gl.drawArrays(gl.TRIANGLES, 0, 3);
+}
+function render2d(st, fa, fb) { // context-lost fallback: plain crossfades
+  var c = c2d, w = glc.width, h = glc.height;
+  c.globalAlpha = 1; c.fillStyle = '#070605'; c.fillRect(0, 0, w, h);
+  function draw(spec, f, a) { if (!f) return; var r = coverUniform(spec, f); c.globalAlpha = a; c.drawImage(f.img, r[0], r[1], r[2], r[3]); }
+  c.save();
+  if (reveal < 1) { var sx = seamScreenX(0) * DPR, o = reveal * w * 0.62; c.beginPath(); c.rect(sx - o, 0, 2 * o, h); c.clip(); }
+  draw(st.a, fa, 1); if (fb) draw(st.b, fb, st.mix);
+  c.restore(); c.globalAlpha = 1 - st.dim; c.fillStyle = '#000'; c.fillRect(0, 0, w, h); c.globalAlpha = 1;
+}
+
+/* ================================================================== seam + hairlines */
+function seamScreenX(t, side) { // t: 0..1 through S1 (or S2 when side given)
+  var c = cover(16 / 9, side ? FOCAL.S2(t) : FOCAL.S1(t), 1);
+  return c.x + seamAt(t, side) * c.w;
+}
+var HAIR = 'rgba(255,255,255,0.16)', GOLD = 'rgba(214,170,90,0.95)';
+function line(x1, y1, x2, y2, col, dash) {
+  lx.strokeStyle = col || HAIR; lx.setLineDash(dash || []);
+  lx.beginPath(); lx.moveTo(Math.round(x1) + 0.5, Math.round(y1) + 0.5); lx.lineTo(Math.round(x2) + 0.5, Math.round(y2) + 0.5); lx.stroke();
+}
+function star(x, y, r, col) {
+  x = Math.round(x) + 0.5; y = Math.round(y) + 0.5; lx.fillStyle = col || 'rgba(255,255,255,.55)';
+  lx.beginPath();
+  for (var k = 0; k < 8; k++) { var a = k * Math.PI / 4 - Math.PI / 2, rr = k % 2 ? r * 0.22 : r; lx[k ? 'lineTo' : 'moveTo'](x + rr * Math.cos(a), y + rr * Math.sin(a)); }
+  lx.closePath(); lx.fill();
+}
+function rectOf(el) { var r = el.getBoundingClientRect(), s = stage.getBoundingClientRect(); return { x: r.left - s.left, y: r.top - s.top, w: r.width, h: r.height }; }
+var navIn = 0;
+function drawLines(p, now) {
+  lx.setTransform(DPR, 0, 0, DPR, 0, 0); lx.clearRect(0, 0, W, H); lx.lineWidth = 1 / DPR;
+  var railX = Math.max(14, parseFloat(getComputedStyle(stage).getPropertyValue('--railx')) || 0) || (W < 760 ? 30 : clamp(W * 0.054, 20, 88) + 14);
+  var topY = 72, k = smooth(navIn);
+  // top rule stopping at two-thirds, left rail with ticks
+  if (k > 0) {
+    line(0, topY, W * 0.667 * k, topY);
+    line(railX, topY, railX, topY + (H - topY) * k);
+    for (var ty = topY + 48; ty < H * k; ty += 48) line(railX - 3, ty, railX + 3, ty);
+    var pr = topY + (H - topY) * p; line(railX - 7, pr, railX + 7, pr, GOLD);
+    star(railX, topY, 6);
+    if (k > 0.98) star(W * 0.667, topY, 4, 'rgba(255,255,255,.35)');
+  }
+  // the gold seam
+  var sxp = seamScreenX(!introDone || p < T.S1[0] ? 0 : lin(T.S1, p));
+  if (!introDone) {
+    var pulse = 0.5 + 0.5 * Math.sin(now / 380), grow = 1 - Math.pow(1 - Math.min(1, (now - t0) / 1400), 3);
+    line(sxp, H / 2 - H * 0.42 * grow, sxp, H / 2 + H * 0.42 * grow, GOLD);
+    star(sxp, H / 2, 7 + 4 * pulse, 'rgba(242,212,145,' + (0.55 + 0.45 * pulse) + ')');
+  } else if (p < T.S2[0]) {
+    var ext = smooth(lin([T.S1[0] + 0.06, T.S1[1]], p)), half = H * (0.36 + 0.14 * ext) + (ext > 0.99 ? 2 : 0);
+    line(sxp, H / 2 - half, sxp, H / 2 + half, GOLD);
+    if (ext > 0.99) { star(sxp, topY, 5, GOLD); line(railX, H / 2, sxp - 12, H / 2); star(railX, H / 2, 4); }
+  } else if (p < T.S3[0] + 0.02) {
+    var t2 = lin(T.S2, p), fade = 1 - lin([T.S3[0] - 0.01, T.S3[0] + 0.02], p);
+    var col = 'rgba(214,170,90,' + (0.95 * fade) + ')';
+    var xl = seamScreenX(t2, 'L'), xr = seamScreenX(t2, 'R');
+    line(xl, 0, xl, H, col); line(xr, 0, xr, H, col);
+    star(xl, topY, 4, col); star(xr, topY, 4, col);
+  }
+  // full-width rule through the garden (image y 0.62 under the same cover-fit)
+  var g = Math.min(lin([T.S3[0] + 0.02, T.S3[0] + 0.06], p), 1 - lin([T.S4[1] - 0.04, T.S4[1]], p));
+  if (g > 0) {
+    var cv = cover(16 / 9, 0.5, 1), gy = cv.y + 0.62 * cv.h;
+    line(0, gy, W * smooth(g), gy); star(railX, gy, 5);
+  }
+  // workshop grid
+  if (on.work) {
+    var cs = document.querySelectorAll('#work canvas'), r0 = rectOf(cs[0]), r2 = rectOf(cs[2]);
+    var yT = r0.y - 0.5, yB = r0.y + r0.h + 0.5;
+    line(railX, yT, W, yT); line(railX, yB, W, yB);
+    [].forEach.call(cs, function (c) {
+      var r = rectOf(c);
+      line(r.x - 0.5, topY, r.x - 0.5, H); line(r.x + r.w + 0.5, topY, r.x + r.w + 0.5, H);
+      star(r.x, yT, 4); star(r.x + r.w, yT, 4); star(r.x, yB, 4); star(r.x + r.w, yB, 4);
+    });
+    star(railX, yT, 5); star(railX, yB, 5);
+  }
+  if (on.terms) {
+    var cols = document.querySelectorAll('#terms .terms-cols > div'), r1 = rectOf(cols[0]);
+    line(railX, r1.y, W, r1.y); star(railX, r1.y, 5);
+    [].forEach.call(cols, function (c, i) { if (!i) return; var r = rectOf(c); if (r.y > r1.y + 2) return; line(r.x, r1.y, r.x, r.y + r.h + 24); star(r.x, r1.y, 4); });
+  }
+  if (on.contact || on.word || (p > T.tone[1] && on.faq)) {
+    var sx = seamScreenX(1);
+    line(sx, 0, sx, H, 'rgba(214,170,90,.55)');
+    if (on.contact) {
+      lx.lineWidth = 1 / DPR;
+      var fr = rectOf(form), mw = Math.max(220, Math.min(460, sx - fr.x - 72)) + 'px';
+      if (form.style.maxWidth !== mw) form.style.maxWidth = mw;
+      [].forEach.call(document.querySelectorAll('#form input, #form textarea'), function (el) {
+        var r = rectOf(el), y = r.y + r.h - 0.5, x0 = r.x + r.w + 10;
+        if (x0 < sx - 10) { line(x0, y, sx - 6, y, 'rgba(214,170,90,.75)', [3, 5]); star(sx, y, 4, GOLD); }
+      });
+    }
+  }
+}
+
+/* ================================================================== type */
+function prepType() {
+  // hero: word by word; others: line by line, each rising from an overflow-hidden mask through turbulence
+  var fx = document.getElementById('fx'), n = 0;
+  function wrap(el, cls) {
+    var id = 'turb' + (n++);
+    fx.insertAdjacentHTML('beforeend', '<filter id="' + id + '" x="-5%" y="-30%" width="110%" height="160%"><feTurbulence type="fractalNoise" baseFrequency="0.012 0.09" numOctaves="2" seed="' + n + '" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="0" xChannelSelector="R" yChannelSelector="G"/></filter>');
+    var html = el.innerHTML; el.innerHTML = '<span class="mask ' + cls + '"><span class="rise" data-f="' + id + '">' + html + '</span></span>';
+  }
+  [].forEach.call(document.querySelectorAll('h1.words'), function (h) {
+    var words = h.textContent.trim().split(/\s+/); h.textContent = '';
+    words.forEach(function (w, i) { var s = document.createElement('span'); s.textContent = w; h.appendChild(s); if (i < words.length - 1) h.appendChild(document.createTextNode(' ')); wrap(s, 'word'); });
+  });
+  [].forEach.call(document.querySelectorAll('h2.lines > span'), function (s) { wrap(s, ''); });
+  [].forEach.call(document.querySelectorAll('h2.lines'), function (h) { h.innerHTML = h.innerHTML.replace(/>\s+</g, '><'); });
+}
+var tweens = [];
+function riseIn(panel) {
+  var els = panel.querySelectorAll('.rise'), stagger = panel.id === 'hero' ? 90 : 120, now = performance.now();
+  [].forEach.call(els, function (el, i) { tweens.push({ el: el, start: now + i * stagger + (panel.id === 'hero' ? 250 : 80), dur: 1100, map: document.querySelector('#' + el.dataset.f + ' feDisplacementMap') }); el.style.filter = 'url(#' + el.dataset.f + ')'; });
+  if (panel.id === 'hero') setTimeout(function () { navIn = 0.0001; }, 250 + els.length * stagger + 500);
+}
+function resetRise(panel) {
+  [].forEach.call(panel.querySelectorAll('.rise'), function (el) {
+    tweens = tweens.filter(function (t) { return t.el !== el; }); el.style.transform = ''; el.style.filter = '';
+  });
+}
+function stepTweens(now) {
+  tweens = tweens.filter(function (t) {
+    var k = clamp((now - t.start) / t.dur, 0, 1), e = 1 - Math.pow(1 - k, 4);
+    t.el.style.transform = 'translateY(' + ((1 - e) * 110).toFixed(2) + '%)';
+    if (t.map) t.map.setAttribute('scale', (34 * (1 - e) * (1 - e)).toFixed(2));
+    if (k >= 1) { t.el.style.transform = 'none'; t.el.style.filter = 'none'; return false; }
+    return true;
+  });
+}
+// eyebrow: swaps behind a retracting bar
+var ebText = document.getElementById('ebText'), ebBar = document.getElementById('ebBar'), ebCur = '', ebTimer = 0;
+function eyebrow(txt) {
+  if (txt === ebCur) return; ebCur = txt; clearTimeout(ebTimer);
+  ebBar.className = 'bar cover';
+  ebTimer = setTimeout(function () { ebText.textContent = txt; ebBar.className = 'bar cover retract'; requestAnimationFrame(function () { ebBar.className = 'bar retract'; }); }, 280);
+}
+// FAQ: answers open with a tearing displacement
+var tearMap = document.getElementById('tearMap');
+[].forEach.call(document.querySelectorAll('.faq details'), function (d) {
+  d.addEventListener('toggle', function () {
+    if (!d.open) return;
+    var a = d.querySelector('.ans'), s = performance.now(); a.classList.add('tearing');
+    (function tick(now) { var k = clamp((now - s) / 650, 0, 1); tearMap.setAttribute('scale', (90 * Math.pow(1 - k, 3)).toFixed(1)); if (k < 1) requestAnimationFrame(tick); else a.classList.remove('tearing'); })(s);
+  });
+});
+
+/* ================================================================== workshop panels (2D, same loader) */
+var workCanvases = [].slice.call(document.querySelectorAll('#work canvas'));
+function drawWork(p) {
+  var t = lin(T.work, p);
+  workCanvases.forEach(function (c) {
+    var s = SEQ[c.dataset.seq]; s.want = Math.round(t * 120);
+    var i = nearest(s, t * 120); if (i < 0) return;
+    if (c._i === i && c.width) return; c._i = i;
+    var r = c.getBoundingClientRect(), w = Math.round(r.width * DPR), h = Math.round(r.height * DPR);
+    if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
+    c.getContext('2d').drawImage(s.img[i], 0, 0, w, h);
+  });
+}
+
+/* ================================================================== loop */
+var stage = document.getElementById('stage'), scrollEl = document.getElementById('scroll');
+var panels = [].slice.call(document.querySelectorAll('.panel')), on = {};
+var navEl = document.getElementById('nav'), intro = document.getElementById('intro');
+var wm = document.querySelector('#word .wm'), wmL = wm.querySelector('.l'), wmR = wm.querySelector('.r');
+function resize() {
+  W = stage.clientWidth; H = stage.clientHeight;
+  [glc, lc].forEach(function (c) { c.width = Math.round(W * DPR); c.height = Math.round(H * DPR); });
+  held = [{}, {}]; dirty = true;
+  workCanvases.forEach(function (c) { c._i = -1; });
+}
+window.addEventListener('resize', resize);
+function startReveal() { if (introDone) return; introDone = true; revealStart = performance.now(); intro.classList.add('done'); }
+function maxScroll() { return scrollEl.offsetHeight - innerHeight; }
+var progress = 0, target = 0, dirty = true;
+[].forEach.call(document.querySelectorAll('[data-go]'), function (a) {
+  a.addEventListener('click', function (e) {
+    e.preventDefault(); var el = document.getElementById(a.dataset.go), r = el.dataset.range.split(',').map(Number);
+    window.scrollTo({ top: (r[0] + 0.004) * maxScroll(), behavior: 'smooth' });
+  });
+});
+document.querySelector('.nav .mark').addEventListener('click', function (e) { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+
+function frame(now) {
+  requestAnimationFrame(frame);
+  target = clamp(window.scrollY / Math.max(1, maxScroll()), 0, 1);  // read scroll once per frame
+  progress += (target - progress) * 0.12;
+  if (Math.abs(target - progress) < 1e-5) progress = target;
+  var p = progress;
+  mouse.x += (mouse.tx - mouse.x) * 0.08; mouse.y += (mouse.ty - mouse.y) * 0.08;
+  if (introDone) reveal = 1 - Math.pow(1 - clamp((now - revealStart) / 1500, 0, 1), 3);
+  if (navIn > 0 && navIn < 1) navIn = Math.min(1, navIn + 0.016);
+  if (navIn > 0) navEl.classList.add('in');
+  pump(p);
+  // panels
+  panels.forEach(function (el) {
+    var r = el.dataset.range.split(',').map(Number), act = introDone && reveal > 0.6 && p >= r[0] && p < r[1];
+    if (act !== !!on[el.id]) {
+      on[el.id] = act; el.classList.toggle('on', act);
+      if (act) { riseIn(el); eyebrow(el.dataset.eb); } else resetRise(el);
+    }
+  });
+  stepTweens(now);
+  var st = shot(p);
+  render(st, now);
+  if (on.work) drawWork(p);
+  // wordmark sits either side of the seam
+  if (on.word) { var sx = seamScreenX(1), gap = Math.max(10, W * 0.012); wmL.style.right = (W - sx + gap) + 'px'; wmR.style.left = (sx + gap) + 'px'; wm.style.left = '0'; wm.style.right = '0'; }
+  drawLines(p, now);
+}
+
+/* ================================================================== boot */
+prepType();
+resize();
+if (!initGL()) fallback2d();
+mouse.x = mouse.tx = W * 0.55; mouse.y = mouse.ty = H * 0.5;
+fetch('seam.json').then(function (r) { return r.json(); }).then(function (d) { seamData = d; }).catch(function () {});
+progress = target = clamp(window.scrollY / Math.max(1, maxScroll()), 0, 1);
+pump(progress);
+requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
